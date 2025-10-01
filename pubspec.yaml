@@ -37,6 +37,15 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_native_splash: ^2.4.3
   flutter_launcher_icons: ^0.14.4
+  fluttertoast: ^8.2.12
+  firebase_core: ^3.15.1
+  firebase_auth: ^5.7.0
+  cloud_firestore: ^5.6.11
+  dartz: ^0.10.1
+  flutter_bloc: ^9.1.1
+  get_it: ^7.7.0
+  injectable: ^2.4.4
+
 
 dev_dependencies:
   flutter_test:
@@ -48,6 +57,9 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^4.0.0
+  build_runner: ^2.4.12
+  injectable_generator: ^2.6.2
+
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

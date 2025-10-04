@@ -20,3 +20,19 @@ class ErrorLogin extends AuthState{
   final String message;
   ErrorLogin(this.message);
 }
+class LoadingUpdate extends AuthState{}
+class LoadedUpdate extends AuthState{}
+class ErrorUpdate extends AuthState{
+  final String message;
+  ErrorUpdate(this.message);
+}
+class LoadingGetUserRoom extends AuthState{}
+class LoadedGetUserRoom extends AuthState{
+  final UserEntity userEntity;
+  LoadedGetUserRoom(this.userEntity);
+}
+class ErrorGetUserRoom extends AuthState {
+  final String message;
+
+  ErrorGetUserRoom(this.message);
+}

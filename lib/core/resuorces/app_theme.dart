@@ -7,7 +7,27 @@ class AppTheme{
 
 
   static ThemeData themelight =ThemeData(
-    scaffoldBackgroundColor: Colors.transparent
+    scaffoldBackgroundColor: Colors.transparent,
+    appBarTheme: AppBarTheme(
+      titleTextStyle: TextStyle(
+        fontSize: 20,fontWeight: FontWeight.bold,
+        color: white,
+      ),
+      centerTitle: true,
+      color: primary
+    ),
+    textTheme: TextTheme(
+      displaySmall: TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: 14,
+        color: white
+      )
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: primary,
+      shape: CircleBorder()
+    )
   );
+
 
 }

@@ -1,8 +1,9 @@
 import 'package:chat/core/resuorces/vaildations.dart';
 import 'package:chat/core/widget/defult_text.dart';
-import 'package:chat/core/widget/home_screen.dart';
+import 'package:chat/feature/room/preisintiation/room_screen/home_screen.dart';
 import 'package:chat/feature/home_auth/data/models/user_model.dart';
 import 'package:chat/feature/home_auth/preisintaion/auth_screen/register.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/resuorces/app_theme.dart';
@@ -10,7 +11,7 @@ import '../../../../core/utils/ui_utils.dart';
 import '../auth_cubit/auth_cubit.dart';
 import '../auth_cubit/auth_state.dart';
 class LogIn extends StatefulWidget {
-  static const routeName='/';
+  static const routeName='login';
   const LogIn({super.key});
 
   @override
@@ -84,7 +85,8 @@ class _LogInState extends State<LogIn> {
 
                     onTap: () {
                       if (_formKey.currentState!.validate()) {
-                        context.read<AuthCubit>().login(UserModel(id:'',
+                        final uid=FirebaseAuth.instance.currentUser!.uid;
+                        context.read<AuthCubit>().login(UserModel(id: uid,
                             email: _emailCtrl.text,
                             password:_passwordCtrl.text
                         )

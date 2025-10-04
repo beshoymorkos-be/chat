@@ -4,6 +4,7 @@ import 'package:chat/feature/home_auth/data/models/user_model.dart';
 import 'package:chat/feature/home_auth/domain/entity/user_entity.dart';
 import 'package:chat/feature/home_auth/domain/repository/auth_repository.dart';
 import 'package:dartz/dartz.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
 import '../../../../core/error/app_exception.dart';
 @Singleton(as: AuthRepository)
@@ -33,11 +34,33 @@ return Left((Failure(e.message)));
   final uid=await _authFirebaseData.register(userModel);
    final userEntity=UserEntity(id: uid,
       email: userModel.email,
-      password: userModel.password);
+      );
   return Right(userEntity);
   }on AppException catch(e){
     return Left((Failure(e.message)));
   }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateUser(UserModel user) async{
+    try {
+     final updateUser= await _authFirebaseData.updateUser(user);
+     return Right(updateUser);
+    }on AppException catch(e){
+      return Left((Failure(e.message)));
+    }
+
+  }
+
+  @override
+  Future<Either<Failure, UserEntity>> getUserRoom() async{
+    try{
+      final userId=FirebaseAuth.instance.currentUser!.uid;
+      final result=await _authFirebaseData.getRooms(userId);
+      return Right(result.toEntity());
+    }on AppException catch(e){
+      return Left((Failure(e.message)));
+    }
   }
 
 }

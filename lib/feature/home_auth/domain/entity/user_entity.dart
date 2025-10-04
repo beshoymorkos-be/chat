@@ -1,13 +1,17 @@
+import '../../../room/data/models/room_model.dart';
+
 class UserEntity{
   String id;
-
+  String? name;
   String email;
-  String password;
+
+  List<RoomModel> rooms;
 
   UserEntity({
-    required this.id,
-
+    required this.id
+    , this.name,
     required this.email,
-    required this.password
+
+    this.rooms = const [],
   });
 }

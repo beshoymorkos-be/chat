@@ -7,7 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/resuorces/app_theme.dart';
 import '../../../../core/utils/ui_utils.dart';
-import '../../../../core/widget/home_screen.dart';
+import '../../../room/preisintiation/room_screen/home_screen.dart';
 import '../auth_cubit/auth_cubit.dart';
 import '../auth_cubit/auth_state.dart';
 class Register extends StatefulWidget {
@@ -83,6 +83,7 @@ class _RegisterState extends State<Register> {
 
                      InkWell(
                       onTap: (){
+
                         if(_formKey.currentState!.validate()){
                           context.read<AuthCubit>().register(UserModel(
                               id: '',

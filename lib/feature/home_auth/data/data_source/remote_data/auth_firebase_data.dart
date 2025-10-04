@@ -17,9 +17,10 @@ class AuthFirebaseData {
           .createUserWithEmailAndPassword(
           email: userModel.email, password: userModel.password);
       final user = UserModel(id: credential.user!.uid,
+          rooms: [],
           name: userModel.name,
           email: userModel.email,
-          password: userModel.password);
+          password: '');
       final userCollection = getUserCollection();
       await userCollection.doc(user.id).set(user);
       return credential.user!.uid;
@@ -39,4 +40,21 @@ class AuthFirebaseData {
     }
   }
   Future<void>logOut()=>FirebaseAuth.instance.signOut();
+
+  Future<void> updateUser( UserModel user) async{
+    CollectionReference<UserModel> usersCollection = getUserCollection();
+    return usersCollection.doc(user.id).update({
+      'rooms': user.rooms.map((room) => room.toJson()).toList(),
+    }
+    );
+  }
+  Future<UserModel>getRooms(String userId)async {
+    try {
+      final roomCollections = getUserCollection();
+      final qurySnap = await roomCollections.doc(userId).get();
+      return qurySnap.data()!;
+    } catch(e){
+      throw RemoteException(e.toString());
+    }
+  }
 }

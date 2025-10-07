@@ -27,7 +27,7 @@ class DefultText extends StatefulWidget {
 }
 
 class _DefultTextFiledState extends State<DefultText> {
-  bool isOb=false;
+  bool isOb=true;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +41,7 @@ class _DefultTextFiledState extends State<DefultText> {
             style: TextStyle(color: Colors.black),
             controller:widget.controller ,
             onTap: widget.onTap,
-            obscureText: isOb,
+            obscureText: widget.isPassword ? isOb:false,
             textInputAction:widget.textInputAction ,
             validator:widget.validator ,
             decoration: InputDecoration(
@@ -62,7 +62,7 @@ class _DefultTextFiledState extends State<DefultText> {
                 });
               }, icon:Icon(
                   isOb ?
-                  Icons.visibility_off_outlined:Icons.visibility_outlined),color: Colors.black54,
+                  Icons.visibility_outlined:Icons.visibility_off_outlined),color: Colors.black54,
               ):null,
 
               hintText: widget.hintText,

@@ -1,10 +1,12 @@
 import 'package:chat/core/di/service_locator.dart';
 import 'package:chat/core/resuorces/app_theme.dart';
+import 'package:chat/feature/chat/presintiation/chat_screen/chat_screen.dart';
+import 'package:chat/feature/chat/presintiation/cubit/chat_cubit.dart';
 import 'package:chat/feature/room/preisintiation/room_cubit/room_cubit.dart';
 import 'package:chat/feature/room/preisintiation/room_screen/creat_new_room.dart';
 import 'package:chat/feature/room/preisintiation/room_screen/home_screen.dart';
 import 'package:chat/feature/home_auth/preisintaion/auth_screen/register.dart';
-import 'package:chat/feature/room/preisintiation/room_screen/join_room.dart';
+import 'package:chat/feature/chat/presintiation/chat_screen/join_room.dart';
 import 'package:chat/feature/room/preisintiation/room_screen/search_room.dart';
 import 'package:chat/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -31,6 +33,8 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(providers: [
         BlocProvider(create: (_) =>serviceLocator.get<AuthCubit>()),
         BlocProvider(create: (_) =>serviceLocator.get<RoomCubit>()),
+        BlocProvider(create: (_) =>serviceLocator.get<ChatCubit>()),
+
     ] ,
 
     child:   MaterialApp(
@@ -41,7 +45,8 @@ class MyApp extends StatelessWidget {
           HomeScreen.routeName: (context) => HomeScreen(),
           CreatNewRoom.routeName:(context)=>CreatNewRoom(),
           JoinRoom.routeName:(context)=>JoinRoom(),
-          SearchRoom.routeName:(context)=>SearchRoom()
+          SearchRoom.routeName:(context)=>SearchRoom(),
+          ChatScreen.routeName:(context)=>ChatScreen()
         },
         initialRoute: LogIn.routeName,
         theme: AppTheme.themelight,

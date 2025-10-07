@@ -1,5 +1,5 @@
 import 'package:chat/core/error/app_exception.dart';
-import 'package:chat/feature/home_auth/data/models/user_model.dart';
+import 'package:chat/feature/chat/data/models/message_model.dart';
 import 'package:chat/feature/room/data/models/room_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:injectable/injectable.dart';
@@ -28,5 +28,20 @@ class RoomDataSource{
    throw RemoteException(e.toString());
   }
  }
+static CollectionReference <MessageModel>getMessagesCollection(String roomId)=>
+   getRoomsCollection().doc(roomId).collection('messages').withConverter(
+       fromFirestore: (snapshot, _) =>MessageModel.formJson(snapshot.data()!) ,
+       toFirestore: (messageModel, _) => messageModel.toJson(),);
+   Future <void> insertMessagetoRoom(MessageModel messageModel)async{
+   final messageCollection=getMessagesCollection(messageModel.roomId);
+  final doc= messageCollection.doc();
+  messageModel.id=doc.id;
+  return doc.set(messageModel);
+  }
+   Stream<List<MessageModel>> getRoomMessages(String roomId){
+   final messageCollection=getMessagesCollection(roomId);
+   return messageCollection.orderBy('dateTime',).snapshots().map((qureySnaop)=>
+       qureySnaop.docs.map((qureySnaop)=>qureySnaop.data()).toList());
 
+  }
 }

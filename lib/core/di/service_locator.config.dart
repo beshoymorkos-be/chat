@@ -8,6 +8,15 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:chat/feature/chat/data/repository/message_repository_impl.dart'
+    as _i177;
+import 'package:chat/feature/chat/domain/repository/message_repository.dart'
+    as _i105;
+import 'package:chat/feature/chat/domain/use_case/get_message_use_case.dart'
+    as _i176;
+import 'package:chat/feature/chat/domain/use_case/insert_message_use_case.dart'
+    as _i928;
+import 'package:chat/feature/chat/presintiation/cubit/chat_cubit.dart' as _i906;
 import 'package:chat/feature/home_auth/data/data_source/remote_data/auth_firebase_data.dart'
     as _i871;
 import 'package:chat/feature/home_auth/data/repository/auth_repository_impl.dart'
@@ -54,6 +63,8 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i871.AuthFirebaseData>(() => _i871.AuthFirebaseData());
     gh.lazySingleton<_i588.RoomDataSource>(() => _i588.RoomDataSource());
+    gh.lazySingleton<_i105.MessageRepository>(
+        () => _i177.MessageRepositoryImpl(gh<_i588.RoomDataSource>()));
     gh.lazySingleton<_i318.RoomRepository>(
         () => _i70.RoomRepositoryImpl(gh<_i588.RoomDataSource>()));
     gh.lazySingleton<_i224.CreatRoomUseCases>(
@@ -66,21 +77,29 @@ extension GetItInjectableX on _i174.GetIt {
         ));
     gh.singleton<_i613.AuthRepository>(
         () => _i1036.AuthRepositoryImpl(gh<_i871.AuthFirebaseData>()));
+    gh.lazySingleton<_i176.GetMessageUseCase>(
+        () => _i176.GetMessageUseCase(gh<_i105.MessageRepository>()));
+    gh.lazySingleton<_i928.InsertMessageUseCase>(
+        () => _i928.InsertMessageUseCase(gh<_i105.MessageRepository>()));
     gh.singleton<_i947.LoginUseCase>(
         () => _i947.LoginUseCase(gh<_i613.AuthRepository>()));
     gh.singleton<_i685.LogoutUseCase>(
         () => _i685.LogoutUseCase(gh<_i613.AuthRepository>()));
     gh.singleton<_i437.RegisterUseCase>(
         () => _i437.RegisterUseCase(gh<_i613.AuthRepository>()));
-    gh.lazySingleton<_i709.UpdateUserUseCase>(
-        () => _i709.UpdateUserUseCase(gh<_i613.AuthRepository>()));
     gh.lazySingleton<_i167.GetUserRoomUseCase>(
         () => _i167.GetUserRoomUseCase(gh<_i613.AuthRepository>()));
+    gh.lazySingleton<_i709.UpdateUserUseCase>(
+        () => _i709.UpdateUserUseCase(gh<_i613.AuthRepository>()));
     gh.singleton<_i55.AuthCubit>(() => _i55.AuthCubit(
           gh<_i437.RegisterUseCase>(),
           gh<_i947.LoginUseCase>(),
           gh<_i167.GetUserRoomUseCase>(),
           gh<_i709.UpdateUserUseCase>(),
+        ));
+    gh.singleton<_i906.ChatCubit>(() => _i906.ChatCubit(
+          gh<_i176.GetMessageUseCase>(),
+          gh<_i928.InsertMessageUseCase>(),
         ));
     return this;
   }

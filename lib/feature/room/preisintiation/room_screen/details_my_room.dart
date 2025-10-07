@@ -1,3 +1,4 @@
+import 'package:chat/feature/chat/presintiation/chat_screen/chat_screen.dart';
 import 'package:chat/feature/home_auth/domain/entity/user_entity.dart';
 import 'package:flutter/material.dart';
 
@@ -10,6 +11,9 @@ class DetailsMyRoom extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: (){
+        Navigator.of(context).pushNamed(ChatScreen.routeName,
+        arguments: userEntity.rooms[roomIndex].id
+        );
       },
       child: Material(
 

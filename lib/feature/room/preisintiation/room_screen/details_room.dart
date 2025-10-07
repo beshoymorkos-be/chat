@@ -1,5 +1,5 @@
 import 'package:chat/feature/room/domain/entity/room_entity.dart';
-import 'package:chat/feature/room/preisintiation/room_screen/join_room.dart';
+import 'package:chat/feature/chat/presintiation/chat_screen/join_room.dart';
 import 'package:flutter/material.dart';
 
 class DetailsRoom extends StatelessWidget {

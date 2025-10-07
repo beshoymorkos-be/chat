@@ -46,6 +46,10 @@ class _HomeScreenState extends State<HomeScreen> {
             appBar: AppBar(
               title: Text('Chat App'),
               bottom: TabBar(
+                onTap: (index){
+
+                },
+
               indicatorColor: Colors.white,
                   dividerColor: Colors.transparent,
                   tabs: [
@@ -72,7 +76,9 @@ class _HomeScreenState extends State<HomeScreen> {
               },
                   icon: Icon(Icons.close)),
             ),
-            body: TabBarView(children: [
+            body: TabBarView(
+
+                children: [
               Padding(
                 padding: const EdgeInsets.only(top: 40,left: 20,right: 20),
                 child: BlocBuilder<AuthCubit,AuthState>(

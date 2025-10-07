@@ -33,8 +33,11 @@ return Left((Failure(e.message)));
   try{
   final uid=await _authFirebaseData.register(userModel);
    final userEntity=UserEntity(id: uid,
+      name: userModel.name,
+      rooms: userModel.rooms,
       email: userModel.email,
       );
+   print('bbbbb $userEntity');
   return Right(userEntity);
   }on AppException catch(e){
     return Left((Failure(e.message)));

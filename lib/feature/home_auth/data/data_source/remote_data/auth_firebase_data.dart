@@ -21,6 +21,8 @@ class AuthFirebaseData {
           name: userModel.name,
           email: userModel.email,
           password: '');
+
+      print("✅ Created user: ${user.toJson()}");
       final userCollection = getUserCollection();
       await userCollection.doc(user.id).set(user);
       return credential.user!.uid;
